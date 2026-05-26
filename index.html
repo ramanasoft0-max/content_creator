@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YieldAI Global — Smart Farming Intelligence</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-dark: #142914;
+      --green-mid:  #2E7D32;
+      --green:      #4CAF50;
+      --green-pale: #E8F5E9;
+      --gold:       #F9A825;
+      --text:       #14290A;
+      --text-mid:   #4A5E47;
+      --text-light: #6B8A67;
+      --border:     #D6E8D0;
+      --bg:         #F4F6F0;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 99;
+      background: rgba(20,41,10,.97); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%; height: 62px;
+    }
+    .logo { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+    .logo-icon { font-size: 1.5rem; }
+    .logo-name { font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links a { color: #A5C9A0; text-decoration: none; font-size: .88rem; transition: color .2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-btn {
+      background: var(--green); color: #fff; padding: 8px 20px;
+      border-radius: 8px; font-weight: 600; font-size: .87rem;
+      text-decoration: none; transition: background .2s;
+    }
+    .nav-btn:hover { background: #66BB6A; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; padding: 120px 6% 80px;
+      background: linear-gradient(140deg, #0a1a08 0%, #142914 50%, #1a3318 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .hero-dots {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(76,175,80,.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .hero-inner { position: relative; max-width: 760px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(76,175,80,.14); border: 1px solid rgba(76,175,80,.3);
+      color: #81C784; padding: 5px 14px; border-radius: 20px;
+      font-size: .75rem; font-weight: 700; letter-spacing: .07em;
+      text-transform: uppercase; margin-bottom: 26px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+      font-weight: 900; color: #fff; line-height: 1.12; margin-bottom: 20px;
+    }
+    .hero h1 em { color: var(--green); font-style: normal; }
+    .hero p { font-size: clamp(.95rem, 2vw, 1.15rem); color: #8DB88A; max-width: 580px; margin: 0 auto 36px; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--green); color: #fff; padding: 13px 30px;
+      border-radius: 10px; font-weight: 700; font-size: .97rem;
+      text-decoration: none; transition: all .2s;
+      box-shadow: 0 4px 20px rgba(76,175,80,.4);
+    }
+    .btn-primary:hover { background: #66BB6A; transform: translateY(-2px); }
+    .btn-ghost {
+      border: 2px solid rgba(255,255,255,.22); color: #fff;
+      padding: 11px 26px; border-radius: 10px; font-weight: 600;
+      font-size: .97rem; text-decoration: none; transition: all .2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.06); }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 48px;
+      margin-top: 60px; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-n { font-size: 2rem; font-weight: 900; color: #fff; line-height: 1; }
+    .stat-l { font-size: .7rem; color: #5A8055; text-transform: uppercase; letter-spacing: .09em; margin-top: 4px; }
+
+    /* MARQUEE */
+    .marquee-wrap { background: #fff; padding: 22px 0; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .marquee-row { display: flex; gap: 20px; width: max-content; animation: scroll 25s linear infinite; }
+    .marquee-wrap:hover .marquee-row { animation-play-state: paused; }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+    .pill {
+      display: flex; align-items: center; gap: 7px;
+      background: var(--green-pale); border: 1px solid var(--border);
+      border-radius: 20px; padding: 6px 15px; white-space: nowrap;
+      font-size: .83rem; font-weight: 600; color: var(--text);
+    }
+
+    /* SECTIONS */
+    section { padding: 88px 6%; }
+    .sec-label { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green-mid); margin-bottom: 8px; }
+    .sec-title { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 800; color: var(--text); margin-bottom: 12px; }
+    .sec-sub { font-size: 1rem; color: var(--text-mid); max-width: 560px; }
+    .sec-head { margin-bottom: 52px; }
+    .sec-head.center { text-align: center; }
+    .sec-head.center .sec-sub { margin-inline: auto; }
+
+    /* FEATURES */
+    #features { background: #fff; }
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+    .feat-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px 22px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .feat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(20,41,10,.09); }
+    .feat-icon {
+      width: 50px; height: 50px; border-radius: 14px;
+      background: var(--green-pale); display: flex; align-items: center;
+      justify-content: center; font-size: 1.5rem; margin-bottom: 14px;
+    }
+    .feat-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 7px; }
+    .feat-card p { font-size: .86rem; color: var(--text-mid); line-height: 1.65; }
+
+    /* ML */
+    #ml { background: linear-gradient(140deg, var(--green-dark) 0%, #1a3318 100%); }
+    #ml .sec-label { color: #81C784; }
+    #ml .sec-title { color: #fff; }
+    #ml .sec-sub { color: #7AAF75; }
+    .ml-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center; }
+    .ml-points { display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
+    .ml-point { display: flex; gap: 14px; align-items: flex-start; }
+    .ml-dot {
+      flex-shrink: 0; width: 38px; height: 38px; border-radius: 11px;
+      background: rgba(76,175,80,.16); border: 1px solid rgba(76,175,80,.28);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .ml-point h4 { font-size: .92rem; font-weight: 700; color: #C8E0C4; margin-bottom: 3px; }
+    .ml-point p { font-size: .82rem; color: #5A8055; line-height: 1.6; }
+    .ml-demo {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09);
+      border-radius: 18px; padding: 28px 24px;
+    }
+    .ml-demo-title { font-size: .72rem; font-weight: 700; color: #81C784; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 20px; }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; }
+    .bar-crop { font-size: .85rem; font-weight: 600; color: #C8E0C4; width: 96px; flex-shrink: 0; }
+    .bar-bg { flex: 1; background: rgba(255,255,255,.07); border-radius: 4px; height: 8px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 4px; }
+    .bar-pct { font-size: .78rem; color: #5A8055; width: 38px; text-align: right; flex-shrink: 0; }
+    .ml-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.07); }
+    .ml-tag {
+      background: rgba(76,175,80,.11); border: 1px solid rgba(76,175,80,.22);
+      color: #81C784; font-size: .7rem; font-weight: 600;
+      padding: 3px 9px; border-radius: 10px;
+    }
+
+    /* HOW */
+    #how { background: var(--bg); }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px; }
+    .step { padding: 28px 24px; position: relative; }
+    .step-num {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--green-mid); color: #fff;
+      font-size: .95rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .step h3 { font-size: .97rem; font-weight: 700; margin-bottom: 7px; }
+    .step p { font-size: .84rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* TESTIMONIALS */
+    #testimonials { background: #fff; }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .testi {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px 22px;
+    }
+    .stars { color: var(--gold); margin-bottom: 12px; letter-spacing: 2px; }
+    .testi blockquote { font-size: .9rem; color: var(--text-mid); line-height: 1.7; font-style: italic; margin-bottom: 18px; }
+    .author { display: flex; align-items: center; gap: 11px; }
+    .avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--green-mid); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem;
+    }
+    .author-name { font-size: .87rem; font-weight: 700; }
+    .author-role { font-size: .74rem; color: var(--text-light); }
+
+    /* PRICING */
+    #pricing { background: var(--bg); }
+    .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; max-width: 880px; margin: 0 auto; }
+    .price-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 18px; padding: 32px 26px; text-align: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .price-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(20,41,10,.08); }
+    .price-card.pop {
+      background: var(--green-dark); border-color: var(--green-mid);
+      transform: scale(1.03); box-shadow: 0 16px 48px rgba(20,41,10,.22);
+    }
+    .pop-badge {
+      display: inline-block; background: var(--gold); color: #7B4F00;
+      font-size: .66rem; font-weight: 800; letter-spacing: .08em;
+      text-transform: uppercase; padding: 2px 9px; border-radius: 10px; margin-bottom: 12px;
+    }
+    .price-name { font-size: .97rem; font-weight: 700; margin-bottom: 5px; }
+    .price-card.pop .price-name { color: #C8E0C4; }
+    .price-amount { font-size: 2.8rem; font-weight: 900; line-height: 1; }
+    .price-card.pop .price-amount { color: #fff; }
+    .price-per { font-size: .83rem; color: var(--text-light); margin-bottom: 24px; }
+    .price-card.pop .price-per { color: #5A8055; }
+    .price-list { list-style: none; text-align: left; margin-bottom: 24px; }
+    .price-list li {
+      font-size: .85rem; color: var(--text-mid); padding: 6px 0;
+      border-bottom: 1px solid var(--bg); display: flex; align-items: center; gap: 7px;
+    }
+    .price-card.pop .price-list li { color: #8DB88A; border-bottom-color: rgba(255,255,255,.06); }
+    .price-list li::before { content: '✓'; color: var(--green-mid); font-weight: 700; }
+    .price-card.pop .price-list li::before { color: #81C784; }
+    .btn-plan {
+      display: block; text-align: center; text-decoration: none;
+      font-weight: 700; padding: 12px; border-radius: 9px; font-size: .9rem; transition: all .2s;
+    }
+    .btn-plan-outline { border: 2px solid var(--border); color: var(--text); }
+    .btn-plan-outline:hover { border-color: var(--green-mid); color: var(--green-mid); }
+    .btn-plan-fill { background: var(--green); color: #fff; box-shadow: 0 4px 14px rgba(76,175,80,.35); }
+    .btn-plan-fill:hover { background: #66BB6A; }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, var(--green-mid) 0%, #1B5E20 100%);
+      padding: 80px 6%; text-align: center;
+    }
+    .cta h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .cta p { font-size: 1rem; color: #A5D6A7; max-width: 500px; margin: 0 auto 30px; }
+
+    /* FOOTER */
+    footer { background: var(--green-dark); padding: 52px 6% 28px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 36px; }
+    .footer-brand p { font-size: .82rem; color: #3D6038; margin: 10px 0; line-height: 1.7; }
+    .footer-col h4 { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #3D6038; margin-bottom: 12px; }
+    .footer-col a { display: block; font-size: .83rem; color: #4A7A45; text-decoration: none; margin-bottom: 7px; transition: color .2s; }
+    .footer-col a:hover { color: #81C784; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.05); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .footer-bottom p { font-size: .76rem; color: #2E4A2A; }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .ml-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links, .nav-btn { display: none; }
+      .hero-stats { gap: 24px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .price-card.pop { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">
+    <span class="logo-icon">🌱</span>
+    <span class="logo-name">YieldAI Global</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#ml">ML Engine</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <a class="nav-btn" href="http://localhost:8501">Launch App</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="badge">🤖 Now with ML Crop Advisor</div>
+    <h1>Farm Smarter with<br><em>AI-Powered Precision</em></h1>
+    <p>Crop advisory, ML recommendations, live market prices, weather alerts and government schemes — built for farmers in 195+ countries.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="http://localhost:8501">Launch App →</a>
+      <a class="btn-ghost" href="#features">See Features</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n" id="s1">22+</div><div class="stat-l">Crop Models</div></div>
+      <div class="stat"><div class="stat-n" id="s2">195</div><div class="stat-l">Countries</div></div>
+      <div class="stat"><div class="stat-n" id="s3">7</div><div class="stat-l">Languages</div></div>
+      <div class="stat"><div class="stat-n" id="s4">98%</div><div class="stat-l">ML Accuracy</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-row">
+    <div class="pill">🌾 Rice</div><div class="pill">🌽 Maize</div><div class="pill">🌿 Wheat</div>
+    <div class="pill">🫘 Soybean</div><div class="pill">🥜 Groundnut</div><div class="pill">🍌 Banana</div>
+    <div class="pill">🥔 Potato</div><div class="pill">🍅 Tomato</div><div class="pill">☕ Coffee</div>
+    <div class="pill">🥥 Coconut</div><div class="pill">🍊 Orange</div><div class="pill">🍇 Grapes</div>
+    <div class="pill">🍎 Apple</div><div class="pill">🥭 Mango</div><div class="pill">🌱 Cotton</div>
+    <div class="pill">🎋 Sugarcane</div><div class="pill">🧅 Onion</div><div class="pill">🍈 Papaya</div>
+    <!-- duplicate for loop -->
+    <div class="pill">🌾 Rice</div><div class="pill">🌽 Maize</div><div class="pill">🌿 Wheat</div>
+    <div class="pill">🫘 Soybean</div><div class="pill">🥜 Groundnut</div><div class="pill">🍌 Banana</div>
+    <div class="pill">🥔 Potato</div><div class="pill">🍅 Tomato</div><div class="pill">☕ Coffee</div>
+    <div class="pill">🥥 Coconut</div><div class="pill">🍊 Orange</div><div class="pill">🍇 Grapes</div>
+    <div class="pill">🍎 Apple</div><div class="pill">🥭 Mango</div><div class="pill">🌱 Cotton</div>
+    <div class="pill">🎋 Sugarcane</div><div class="pill">🧅 Onion</div><div class="pill">🍈 Papaya</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="sec-head">
+    <div class="sec-label">Everything you need</div>
+    <h2 class="sec-title">One platform for the modern farmer</h2>
+    <p class="sec-sub">Every tool a farmer or extension worker needs — from soil health to market prices.</p>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-icon">🤖</div>
+      <h3>ML Crop Advisor</h3>
+      <p>Random Forest model analyses N, P, K, temperature, humidity, pH and rainfall to recommend the top 5 crops for your exact conditions — no internet required.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🌦</div>
+      <h3>Live Weather & Alerts</h3>
+      <p>Real-time OpenWeather data with daily frost, flood, heat-stress and drought alerts tailored to your location and crop.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📊</div>
+      <h3>AI Yield Predictor</h3>
+      <p>Enter farm details and get an AI-estimated yield, risk score, limiting factors and revenue forecast powered by OpenAI.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">💹</div>
+      <h3>Market Price Tracker</h3>
+      <p>MSP rates, live mandi prices and a global commodity dashboard across 80+ countries with local currency conversion.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🔬</div>
+      <h3>Disease Analyser</h3>
+      <p>Upload a leaf photo and AI identifies the disease, severity and treatment protocol in seconds.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🧪</div>
+      <h3>Soil & Fertility Tracker</h3>
+      <p>Track soil health scores, NPK balance, pH trends and irrigation scheduling with ET₀ calculations.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🏛</div>
+      <h3>Government Schemes</h3>
+      <p>PM-KISAN, eNAM, PMFBY and hundreds of country-specific subsidies and credit programs — searchable and filterable.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎙</div>
+      <h3>Voice Agents</h3>
+      <p>Speak in English, Hindi, Telugu, Tamil, Kannada, Marathi or Bengali. Answers are read back aloud.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🌍</div>
+      <h3>195 Countries</h3>
+      <p>Localised crop calendars, soil data, market portals and advisories for every major farming region on earth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ML ENGINE -->
+<section id="ml">
+  <div class="ml-grid">
+    <div>
+      <div class="sec-label">Machine Learning</div>
+      <h2 class="sec-title">Science-backed crop recommendations</h2>
+      <p class="sec-sub">Our Random Forest model trains on 6,600 data points spanning 22 major crops and 7 agronomic features.</p>
+      <div class="ml-points">
+        <div class="ml-point">
+          <div class="ml-dot">📴</div>
+          <div>
+            <h4>Works completely offline</h4>
+            <p>No API key needed. The model trains once on first launch and caches locally for instant results every time.</p>
+          </div>
+        </div>
+        <div class="ml-point">
+          <div class="ml-dot">📈</div>
+          <div>
+            <h4>Feature importance chart</h4>
+            <p>See which factors — humidity, rainfall, NPK — drove the recommendation with a live bar chart.</p>
+          </div>
+        </div>
+        <div class="ml-point">
+          <div class="ml-dot">🎯</div>
+          <div>
+            <h4>Top-5 ranked suggestions</h4>
+            <p>Get the top 5 crops ranked by confidence %, each with growing tips and suitability notes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="ml-demo">
+        <div class="ml-demo-title">🤖 Sample Prediction — Clay Soil, Tropical</div>
+        <div class="bar-row">
+          <span class="bar-crop">🌾 Rice</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:78%;background:#4CAF50"></div></div>
+          <span class="bar-pct">78%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-crop">🎋 Jute</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:21%;background:#81C784"></div></div>
+          <span class="bar-pct">21%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-crop">☕ Coffee</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:5%;background:#A5D6A7"></div></div>
+          <span class="bar-pct">0.7%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-crop">🌽 Maize</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:3%;background:#C8E6C9"></div></div>
+          <span class="bar-pct">0.3%</span>
+        </div>
+        <div class="ml-tags">
+          <span class="ml-tag">N: 80 kg/ha</span>
+          <span class="ml-tag">P: 40 kg/ha</span>
+          <span class="ml-tag">K: 40 kg/ha</span>
+          <span class="ml-tag">Temp: 23°C</span>
+          <span class="ml-tag">Humidity: 82%</span>
+          <span class="ml-tag">pH: 6.5</span>
+          <span class="ml-tag">Rain: 200 mm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="sec-head center">
+    <div class="sec-label">Simple to use</div>
+    <h2 class="sec-title">How it works</h2>
+    <p class="sec-sub">From sign-up to your first crop recommendation in under 2 minutes.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Create your account</h3>
+      <p>Sign up as an extension worker or farmer. Admin roles available for multi-user deployments.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Set location & soil</h3>
+      <p>Pick your country, state, soil type, season and pH from the sidebar — takes 30 seconds.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Get recommendations</h3>
+      <p>The advisory engine and ML model instantly generate ranked crop suggestions with confidence scores.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Track & export</h3>
+      <p>Log farm visits, download PDF reports, receive SMS alerts, and watch analytics over time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="sec-head center">
+    <div class="sec-label">Trusted globally</div>
+    <h2 class="sec-title">What farmers are saying</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <blockquote>"The ML crop advisor recommended chickpea for my semi-arid plot. Yield was 40% better than my usual wheat season."</blockquote>
+      <div class="author">
+        <div class="avatar">R</div>
+        <div><div class="author-name">Rajesh Patel</div><div class="author-role">Farmer, Rajasthan, India</div></div>
+      </div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <blockquote>"I use it daily for farm visits. PDF reports save me two hours of paperwork. Farmers trust it because it speaks their language."</blockquote>
+      <div class="author">
+        <div class="avatar">A</div>
+        <div><div class="author-name">Amina Koné</div><div class="author-role">Extension Worker, Côte d'Ivoire</div></div>
+      </div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Disease analyser caught a cassava mosaic infection early. We treated two hectares before it spread — saved the entire harvest."</blockquote>
+      <div class="author">
+        <div class="avatar">D</div>
+        <div><div class="author-name">David Okello</div><div class="author-role">Smallholder Farmer, Uganda</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="sec-head center">
+    <div class="sec-label">Simple pricing</div>
+    <h2 class="sec-title">Start free, scale as you grow</h2>
+    <p class="sec-sub">No credit card required for the free tier.</p>
+  </div>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="price-name">Free</div>
+      <div class="price-amount">$0</div>
+      <div class="price-per">forever</div>
+      <ul class="price-list">
+        <li>Crop advisor</li>
+        <li>ML Crop Advisor</li>
+        <li>Weather alerts</li>
+        <li>Government schemes</li>
+        <li>5 farmer records</li>
+      </ul>
+      <a class="btn-plan btn-plan-outline" href="http://localhost:8501">Get Started</a>
+    </div>
+    <div class="price-card pop">
+      <div class="pop-badge">Most Popular</div>
+      <div class="price-name">Pro</div>
+      <div class="price-amount">$12</div>
+      <div class="price-per">/ month · 14-day free trial</div>
+      <ul class="price-list">
+        <li>Everything in Free</li>
+        <li>Unlimited farmer records</li>
+        <li>AI Yield Predictor</li>
+        <li>Disease Analyser</li>
+        <li>PDF &amp; CSV reports</li>
+        <li>SMS / WhatsApp alerts</li>
+        <li>Voice agents (7 languages)</li>
+        <li>Market price tracker</li>
+      </ul>
+      <a class="btn-plan btn-plan-fill" href="http://localhost:8501">Start Free Trial</a>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Enterprise</div>
+      <div class="price-amount">Custom</div>
+      <div class="price-per">contact us</div>
+      <ul class="price-list">
+        <li>Everything in Pro</li>
+        <li>Multi-user admin panel</li>
+        <li>PostgreSQL / cloud DB</li>
+        <li>White-label branding</li>
+        <li>Dedicated support</li>
+      </ul>
+      <a class="btn-plan btn-plan-outline" href="mailto:golamarivijesh@gmail.com">Contact Sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta">
+  <h2>Ready to farm smarter?</h2>
+  <p>Join farmers across 195 countries using AI and machine learning to maximise yields and reduce risk.</p>
+  <a class="btn-primary" href="http://localhost:8501">Launch YieldAI Global →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#" style="text-decoration:none">
+        <span style="font-size:1.3rem">🌱</span>
+        <span style="font-size:.97rem;font-weight:700;color:#C8E0C4;">YieldAI Global</span>
+      </a>
+      <p>AI-powered crop advisory and ML recommendations for farmers and extension workers in 195 countries.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="#features">Features</a>
+      <a href="#ml">ML Engine</a>
+      <a href="#pricing">Pricing</a>
+      <a href="http://localhost:8501">Launch App</a>
+    </div>
+    <div class="footer-col">
+      <h4>Crops</h4>
+      <a href="#">Rice &amp; Wheat</a>
+      <a href="#">Horticulture</a>
+      <a href="#">Cash Crops</a>
+      <a href="#">Pulses</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="mailto:golamarivijesh@gmail.com">Contact</a>
+      <a href="#">Documentation</a>
+      <a href="#">API Reference</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 YieldAI Global · For educational and demo use · Validate with local KVKs.</p>
+    <p>Built with Streamlit · scikit-learn · OpenAI</p>
+  </div>
+</footer>
+
+<script>
+  // Animate counters on hero load
+  const counters = [
+    { el: document.getElementById('s1'), target: 22, suffix: '+' },
+    { el: document.getElementById('s2'), target: 195, suffix: '' },
+    { el: document.getElementById('s3'), target: 7, suffix: '' },
+    { el: document.getElementById('s4'), target: 98, suffix: '%' },
+  ];
+  counters.forEach(({ el, target, suffix }) => {
+    let n = 0;
+    const step = Math.ceil(target / 50);
+    const t = setInterval(() => {
+      n = Math.min(n + step, target);
+      el.textContent = n + suffix;
+      if (n >= target) clearInterval(t);
+    }, 28);
+  });
+
+  // Fade-in on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feat-card, .testi, .price-card, .step, .ml-point').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .45s ease, transform .45s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
